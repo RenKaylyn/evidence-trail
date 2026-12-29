@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Evidence Trail | Citation review</title>
+<style>
+:root{--paper:#f8f7f0;--ink:#123931;--muted:#516c65;--hair:#cdd8cf;--jade:#036b5c;--gold:#f7d79c}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+header,main,footer{max-width:1100px;padding:0 30px;margin:auto}
+.top{background:var(--ink);color:white}header,.line,.pagination{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding-block:18px}.name{display:flex;align-items:center;gap:12px;font-size:20px;letter-spacing:-.5px;font-weight:650}
+h1,h2,h3{font:normal 32px/1.12 Georgia,serif;letter-spacing:-.7px;margin:0}h1{font-size:clamp(34px,5vw,56px);letter-spacing:-1.6px}
+p{margin:8px 0}.hint,.badge,small{color:var(--muted);font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.65px;text-transform:uppercase}
+header .hint{color:#c1e5d3}.intro{margin:30px 0 22px}.intro p{color:var(--muted);max-width:880px;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{border:1px solid var(--hair);background:#fffef8;border-radius:12px;padding:22px}.panel:first-child{background:#e3eee6}
+.panel b{font:normal 39px/1.25 Georgia;color:var(--jade)}
+.nums{display:flex;gap:28px;flex-wrap:wrap;margin:11px 0 18px}.nums span{display:block}
+.panel p{font-size:14px}.panel h2{font-size:23px;margin-bottom:12px}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:7px 9px}
+button,select,input{background:white;border:1px solid var(--hair);color:var(--ink);font:inherit;padding:10px;border-radius:6px;max-width:100%}
+button,summary,select{cursor:pointer}button:hover{border-color:var(--jade)}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #c47404;outline-offset:2px}
+.strip button{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 10px;text-align:left;font-size:13px;position:relative;overflow:hidden;background:linear-gradient(90deg,#e4efe8 var(--pct),white var(--pct))}
+.strip button[aria-pressed=true]{background:var(--ink);color:white}
+.line{margin-top:30px}.line h2{font-size:28px}.line button{font-size:13px}
+.filters{display:grid;grid-template-columns:1fr auto auto;gap:9px;margin:15px 0}
+#result,footer,.meta,.note small,.counts{color:var(--muted);font-size:13px}
+#result{margin-bottom:8px}article{border-top:1px solid var(--hair);padding:15px 0;display:grid;grid-template-columns:150px 1fr;gap:12px;overflow-wrap:anywhere}
+.badge{display:inline-block;background:#e6ebe4;color:#36574c;padding:5px 7px;letter-spacing:.35px;font-size:10px;border-radius:4px}
+.pooled,.repeated,.method{background:#cae6d8;color:#104e40}.unclear,.mixed{background:#f8e7c5;color:#74440f}.removed,.corrected,.excluded{background:#e0e7f1;color:#354f69}
+.counts{margin-top:8px}
+a{color:var(--jade);text-underline-offset:3px}h3{font:600 17px/1.34 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;letter-spacing:0}h3 a{color:var(--ink);text-decoration:none}h3 a:hover{text-decoration:underline}
+.meta{margin:4px 0}.note{padding:2px 0 5px}.note p{margin:5px 0}.note a,details{font-size:13px}.note small{font-size:11px}
+details{margin-top:8px}summary{color:var(--jade);font-weight:600}li{margin:6px 0}ol,ul{padding-left:19px}.pagination{justify-content:flex-end;border-top:1px solid var(--hair);padding-top:14px}.pagination span{margin-right:auto}
+footer{margin:30px auto 45px}footer p{max-width:870px}#warn{background:#f8e7c5;padding:8px 12px}#warn:empty{display:none}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:10px}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:span 2}.filters select{min-width:0;font-size:13px}main,footer,header{padding-inline:17px}.panel{padding:16px}.nums{gap:20px}.panel b{font-size:31px}.name{font-size:17px}.intro{margin:20px 0 14px}.intro p{font-size:15px}header .hint{text-align:right;font-size:10px}.line h2{font-size:25px}.strip button{padding:7px;font-size:12px}.line{margin-top:20px}article{grid-template-columns:1fr;gap:7px}.counts{display:inline;margin-left:9px}.note{font-size:14px}}
+@media print{.filters,button,.pagination{display:none}article{break-inside:avoid}}
+</style></head><body>
+<div class="top"><header><div class="name"><svg width="27" height="29" viewBox="0 0 30 32" aria-hidden="true"><path d="M6 5v12q0 9 8 9h9M6 5v2q0 8 8 8h9" fill="none" stroke="#a2e4c4" stroke-width="2"/><g fill="#f3cb79"><circle cx="6" cy="5" r="4"/><circle cx="24" cy="15" r="4"/><circle cx="24" cy="26" r="4"/></g></svg>Evidence Trail</div><div id="date" class="hint">Private review</div></header></div>
+<main><section class="intro"><h1>How later papers used the evidence</h1><p>Follow specific findings into reviews, studies and policy. Each label summarizes the available evidence for a specific citation. It cannot establish intent or tell you whether an entire paper is reliable.</p></section>
+<noscript><style>.grid,.line,.filters,.pagination{display:none}</style>Open in a browser to search all records. This text view lists direct citations.@@FALLBACK@@</noscript>
+<div id="warn"></div>
+<section class="grid"><div class="panel"><div class="hint">Citation coverage</div><div id="summary" class="nums"></div><p id="access"></p><p><strong>Review status</strong> · AI-assisted screening. Check the source passages before using these notes publicly. For indirect records, the label describes how the intermediate source was used. Check each link before inferring reliance on the original study.</p></div>
+<div class="panel"><h2>Direct citations by use</h2><div id="legend" class="strip"></div><p class="meta">Choose a category to filter the index. Counts describe records in this sample only.</p></div></section>
+<section><div class="line"><h2>Evidence index</h2><button id="reset">Reset filters</button></div>
+<div class="filters"><input id="q" type="search" aria-label="Search titles or identifiers" placeholder="Search titles, DOI, journal or source notes"><select id="scope" aria-label="Citation step"><option value="1">Direct citations</option><option value="2">Indirect citations</option><option value="0">All records</option></select><select id="role" aria-label="Use of source"><option value="">All uses</option></select></div>
+<div id="result" role="status"></div><div id="list"></div>
+<div class="pagination"><span id="pos" class="meta"></span><button id="prev">Previous</button><button id="next">Next</button></div></section></main>
+<footer><div class="hint">Reading the evidence</div><p>Direct records cite a starting study. Indirect records reach a starting study through other publications. Each work counts once at its shortest distance. A record may have multiple paths. A secondary citation can refer to a completely different intervention, outcome or version.</p>
+<p>A pooled estimate uses source data. A repeated finding can be a summary or part of a group of citations. A method citation addresses design. Other records provide context, challenge a result, document its removal, or leave its use uncertain. A missing passage remains unresolved. Check each linked version, in particular any correction or replacement.</p>
+<p id="credits"></p><details><summary>Starting studies and status at the time of screening</summary><ul id="seeds"></ul></details>
+<button id="save">Save review notes as JSON</button> <button id="map">Save citation map as JSON</button><p>Keep both files private. You can use them together with the Python project to rebuild this index.</p></footer>
+<script id="records" type="application/json">@@DATA@@</script>
+<script>
+const $=s=>document.getElementById(s), g=JSON.parse($('records').textContent), N=g.nodes, R=g.rows, D=R.filter(p=>p.step===1);
+const num=n=>n.toLocaleString('en-US');
+const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const href=(u,t)=>/^https?:\/\//i.test(u)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+esc(t)+'</a>':esc(t);
+const link=(k)=>{const p=N[k];return href(p.url||(p.doi?'https://doi.org/'+p.doi:'https://europepmc.org/article/'+p.source+'/'+p.id),p.title||k)};
+$('date').textContent='Private review · '+g.asof;
+$('warn').textContent=g.warnings.length?'Incomplete scan · '+g.warnings.join(' '):'';
+$('seeds').innerHTML=g.roots.map(x=>'<li>'+link(x)+(N[x].state?' · '+href(N[x].status_link,N[x].state):'')+'</li>').join('');
+const metric=(n,label)=>'<div><b>'+num(n)+'</b><span class="hint">'+label+'</span></div>';
+$('summary').innerHTML=metric(g.roots.length,'Starting')+metric(D.length,'Direct')+metric(R.length-D.length,'Indirect');
+$('access').textContent='Of '+num(R.length)+' records, '+num(R.filter(x=>x.open_access==='Y').length)+' carry an open-access flag in the source metadata. That flag does not guarantee access to the relevant passage. Source notes cover '+num(R.filter(x=>x.step>1&&x.notes.length).length)+' of '+num(R.length-D.length)+' indirect records.';
+$('credits').textContent='This is a dated snapshot with '+num(g.links)+' citation links. Sources include Europe PMC, PubMed and Crossref. Records may differ from current NLM data. The providers do not endorse this analysis.';
+let page=0,items=[],max=10;const btns={},roles=new Set(R.map(x=>x.role));
+for(const [role,title] of Object.entries(g.labels)){
+ if(roles.has(role))$('role').add(new Option(title,role));
+ let size=D.filter(x=>x.role===role).length;
+ if(!size)continue;
+ const b=document.createElement('button');b.innerHTML=esc(title)+'<strong>'+size+'</strong>';b.style.setProperty('--pct',(100*size/D.length)+'%');
+ b.onclick=()=>{$('q').value='';$('scope').value='1';$('role').value=$('role').value===role?'':role;update()};
+ $('legend').appendChild(b);btns[role]=b
+}
+function update(){
+ let scope=Number($('scope').value),type=$('role').value,q=$('q').value.toLowerCase().trim();
+ for(let r in btns)btns[r].setAttribute('aria-pressed',scope===1&&r===type);
+ items=R.filter(x=>(!scope||(scope===1?x.step===1:x.step>1))&&(!type||x.role===type)&&(!q||[x.title,x.key,x.pmcid,N[x.key].journalTitle,...x.cited,...x.notes.map(n=>n.note)].join(' ').toLowerCase().includes(q)));
+ page=0;display()
+}
+function display(){
+ let start=page*max;
+ $('result').textContent=num(items.length)+' matching records · Sorted by citation step, then by the number of later links unique to each direct source.';
+ $('list').innerHTML=items.slice(start,start+max).map(t=>{
+ const p=N[t.key],detail=t.notes.map(n=>'<div class="note">'+(t.step>1||t.notes.length>1?'<small>About the citation to '+esc(n.parent)+'</small>':'')+'<p>'+esc(n.note)+'</p>'+href(n.source,n.locator)+'</div>').join('');
+ return '<article><div><span class="badge '+esc(t.role)+'">'+esc(g.labels[t.role])+'</span><div class="counts">'+(t.step===1?num(t.second_links)+' later links':'Step '+t.step)+'</div></div><div><h3>'+link(t.key)+'</h3><div class="meta">'+esc([p.journalTitle,p.pubYear,t.key].filter(Boolean).join(' · '))+'</div>'+detail+'<details><summary>View cited sources ('+t.cited.length+')</summary><ul>'+t.cited.map(k=>'<li>'+link(k)+'</li>').join('')+'</ul>'+(t.step===1?'<p>'+num(t.exclusive_second)+' indirect records in this snapshot link back through this source alone. This count measures how many citations to check.</p>':'')+'</details></div></article>'}).join('');
+ $('pos').textContent=items.length?num(start+1)+'–'+num(Math.min(start+max,items.length))+' of '+num(items.length):'No matching records';
+ $('prev').disabled=!page;$('next').disabled=start+max>=items.length
+}
+for(let id of ['q','role','scope'])$(id).oninput=update;
+$('reset').onclick=()=>{$('scope').value='1';$('q').value='';$('role').value='';update()};
+for(let [id,dir] of [['prev',-1],['next',1]])$(id).onclick=()=>{page+=dir;display();$('result').scrollIntoView()};
+function download(name,content){
+ const f=document.createElement('a');f.href=URL.createObjectURL(new Blob([JSON.stringify(content,null,2)],{type:'application/json'}));
+ f.download=name;f.click();setTimeout(()=>URL.revokeObjectURL(f.href),2000)
+}
+$('save').onclick=()=>download('review-notes.json',R.flatMap(r=>r.notes.map(({parent,...n})=>({...n,from:parent,to:r.key}))));
+$('map').onclick=()=>{
+ const nodes=Object.fromEntries(Object.entries(N).map(([k,{state,status_link,...meta}])=>[k,state?{...meta,case:{state,source:status_link}}:meta]));
+ download('citation-map.json',{...g.snapshot,nodes})
+};
+update();
+</script></body></html>
