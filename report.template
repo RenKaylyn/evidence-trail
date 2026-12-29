@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Evidence Trail · Citation report</title>
+<style>
+*{box-sizing:border-box}body{--ink:#163432;--teal:#06665d;--line:#cdd9cf;--muted:#526963;--white:#fffefa;background:#f6f6ef;color:var(--ink);margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main,header>div{max-width:1168px;margin:auto;padding:0 32px}header{background:#123e3a;color:white}header>div,.spread{display:flex;align-items:center;justify-content:space-between;gap:1em}header>div{height:68px}
+.logo{display:flex;gap:12px;align-items:center;font-weight:650;font-size:19px;letter-spacing:-.6px}.sub,.tag,dt,.label,th{font:600 11px/1.42 ui-monospace,"Cascadia Mono",monospace;letter-spacing:1px;text-transform:uppercase}.sub{color:#b6d8ca}h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.12}h1{font-size:clamp(37px,4.3vw,57px);letter-spacing:-1.8px}h2{font-size:30px;letter-spacing:-.65px}h3{font-size:25px;letter-spacing:-.45px}
+.hero{padding:36px 0 25px;display:flex;justify-content:space-between;align-items:center;gap:24px}.hero p{font-size:16px;margin-top:11px;color:var(--muted);max-width:530px}
+dl{display:flex;flex-direction:row;gap:28px;flex-shrink:0}dt,.label,th{color:var(--muted)}dd{font:36px/1.25 Georgia;color:var(--teal);font-variant-numeric:tabular-nums}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}
+button,select,input{background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit;padding:10px 14px}button,select,summary{cursor:pointer}button:hover,select:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--ink);color:white}button:disabled{opacity:.4;cursor:default}nav button{flex:1;min-width:0;overflow-wrap:anywhere;white-space:normal;text-align:left;font-weight:600}nav button span{font-size:12px;margin-right:10px;opacity:.75}
+a{color:var(--teal);text-underline-offset:3px;overflow-wrap:anywhere}a:hover{text-decoration-thickness:2px}*:focus-visible{outline:3px solid #c27a19;outline-offset:2px}
+.card{display:grid;grid-template-columns:36% 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.root{overflow-wrap:anywhere;background:#e6efe9;border-right:1px solid var(--line);padding:28px;min-width:0}
+.root h2{margin:14px 0}.root p{color:#294a43}.root .spread{flex-wrap:wrap;justify-content:flex-start;gap:9px 18px;margin-top:14px}
+.tag{display:inline-block;background:#deebe4;color:#1e574f;border-radius:4px;padding:4px 8px;font-size:10px;letter-spacing:.65px}.alert{background:#ffedcc;color:#804516}
+.root dl{margin:22px 0 6px;border-top:1px solid #b7cfc4;padding-top:16px;gap:24px}.root dd{font-size:29px}
+small,.small,summary{font-size:13px;line-height:1.52;color:var(--muted)}.links{padding:26px 28px;min-width:0}.links .label{margin-bottom:16px}.trail{position:relative;padding:0 0 20px 30px;overflow-wrap:anywhere}
+.trail:before{content:"";position:absolute;left:6px;top:7px;bottom:-7px;border-left:1px solid #94bfae}
+.trail:after{content:"";position:absolute;left:1px;top:6px;width:9px;height:9px;background:#fff;border:2px solid var(--teal);border-radius:100%}.trail:last-child:before{display:none}
+.trail:last-child{padding-bottom:0}.trail .tag{margin-right:9px}.trail h3{font-size:21px;margin:7px 0}.trail a{font-size:13px}.trail p{margin:7px 0 9px}.row{padding-top:12px;margin-top:14px;border-top:1px solid var(--line)}.row p,details p{margin:8px 0 0}
+details[open]>summary{font-weight:600;color:var(--ink)}.archive{margin:30px 0 15px}.archive p{max-width:880px;margin-top:7px;color:var(--muted)}.filters{display:flex;gap:10px;margin:17px 0 12px;flex-wrap:wrap}.filters input{flex:1;min-width:220px}input,select{max-width:100%}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;table-layout:fixed}th,td{padding:13px 10px 13px 0;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}th{border-top:1px solid var(--line)}
+td>a{font-weight:600;text-decoration:none}td>a:hover{text-decoration:underline}td small{display:block;margin-top:5px}td:last-child{font-size:13px}td details{margin-top:8px}.pages{display:flex;justify-content:flex-end;gap:8px;align-items:center;padding:12px 0}
+.pages button{font-size:13px;padding:7px 13px}.pages span{margin-right:auto}
+.note{padding:14px 18px;background:#fff0d3;border-radius:8px;margin-bottom:14px;color:#6f410c}
+footer{margin:28px 0 45px;border-top:1px solid var(--line);padding-top:18px;max-width:860px}footer p{margin:5px 0 8px}
+@media(max-width:880px){.hero{flex-direction:column;align-items:start;gap:16px}.card{grid-template-columns:1fr}.root{border-right:0;border-bottom:1px solid var(--line)}nav{display:grid;grid-template-columns:1fr 1fr}nav button{white-space:normal;overflow-wrap:anywhere}.hero dd{font-size:30px}}
+@media(max-width:640px){main,header>div{padding:0 16px}header>div{height:56px}.sub{font-size:10px;text-align:right;letter-spacing:.5px}.hero{padding:25px 0 15px}.hero p{font-size:15px}.hero dl{width:100%;gap:14px;justify-content:space-between}.label,dt,th{font-size:10px;letter-spacing:.45px}.root,.links{padding:19px}.trail{padding-left:22px}.trail h3{font-size:20px}nav button{padding:10px 7px;font-size:13px}nav button span{display:none}.filters>*{width:100%}table,tr,tbody,td{display:block;width:100%}thead{display:none}tr{border-top:1px solid var(--line);padding:12px 0}td{padding:3px 0;border:none}td:nth-child(3):before{content:"Cites · ";color:var(--muted)}td:first-child{color:var(--muted);font-size:12px}h2{font-size:27px}.logo{font-size:17px}.pages span{font-size:12px}.spread{gap:8px}}
+@media print{nav,.filters,.pages,.archive{display:none}body{background:white}header{color:#173e39;background:white;border-bottom:1px solid #aaa}.sub{color:#173e39}.card{display:block}.root,.links{padding:15px}.trail{break-inside:avoid}footer{margin:10px 0}.hero{padding:15px 0}h1{font-size:32px}}
+</style></head><body>
+<header><div><div class="logo"><svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><path d="M6 5v12q0 9 8 9h9M6 5v2q0 8 8 8h9" fill="none" stroke="#a2e4c4" stroke-width="2"/><g fill="#f3cb79"><circle cx="6" cy="5" r="4"/><circle cx="24" cy="15" r="4"/><circle cx="24" cy="26" r="4"/></g></svg>Evidence Trail</div><div class="sub" id="stamp"></div></div></header>
+<main>
+<div class="hero"><div><h1>Follow the evidence</h1><p>Trace a study into later research and policy. A citation alone tells us little about whether a conclusion depends on that study.</p></div><dl id="stats"></dl></div>
+<noscript><style>.archive,.card,footer{display:none}</style>@@STATIC@@</noscript><div id="status"></div>
+<nav aria-label="Starting studies" id="tabs"></nav>
+<section class="card" id="case" aria-live="polite"></section>
+<section class="archive">
+<h2>Citation index</h2><p>Each row links a later document to a source it cites. The same paper can appear on several paths. Choose a study above or search across the full snapshot.</p>
+<div class="filters"><input aria-label="Search the citation index" id="search" type="search" placeholder="Search a title, journal, DOI or PMID"><select aria-label="Scope" id="scope"><option value="all">All studies</option><option value="case">Selected study</option></select><select aria-label="Citation distance" id="depth"></select><select aria-label="Review filter" id="kind"><option value="all">All uses</option><option value="review">Links with notes</option><option value="todo">Unreviewed links</option><option value="priority">Reviews &amp; guidelines</option></select></div>
+<div id="result" class="small" role="status"></div>
+<table><thead><tr><th style="width:9%">Step</th><th style="width:45%">Citing document</th><th style="width:28%">Cited source</th><th style="width:18%">Use</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="pages"><span id="position" class="small"></span><button id="prev">Previous</button><button id="next">Next</button></div>
+</section>
+<footer class="small"><div class="label">How to read this report</div>
+<p id="coverage"></p>
+<p>Each step follows citations forward. PubMed records may have changed since retrieval. The data providers do not endorse this tool. Counts use the shortest path per document, merging matching DOIs or, if missing, database IDs. The index includes multiple paths, articles, news and notices. Editions and records with missing identifiers can still duplicate a work.</p>
+<p>Source checks are dated interpretations of specific passages. Other links await inspection. Never infer misconduct or carry a concern into a later paper from a citation alone. Automated matches can miss uncited use, paywalled passages, ranges of references and policies. The notice list can omit editorial updates or include unrelated corrections.</p>
+<p>Sources include <a href="https://europepmc.org/RestfulWebService" target="_blank" rel="noopener">Europe PMC</a>, <a href="https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/" target="_blank" rel="noopener">Crossref and Retraction Watch</a>, and the linked publications. Searches run locally on the saved snapshot.</p></footer>
+</main>
+<script type="application/json" id="data">@@PAYLOAD@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),g=JSON.parse($('data').textContent),N=g.nodes,E=g.edges;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=(u,t)=>/^https?:\/\//i.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'</a>':esc(t);
+function url(k){let p=N[k];return p.url||(p.doi?'https://doi.org/'+p.doi:'https://europepmc.org/article/'+encodeURIComponent(p.source)+'/'+encodeURIComponent(p.id))}
+const fmt=n=>n.toLocaleString('en-US'),stat=(k,n)=>'<div><dt>'+k+'</dt><dd>'+fmt(n)+'</dd></div>';
+const adj=new Map(),names=new Map(),parents=new Map();
+for(const k in N){const p=N[k];names.set(k,[k,p.title,p.journalTitle,p.id,p.pmcid].join(' ').toLowerCase())}
+for(const e of E){if(!adj.has(e.from))adj.set(e.from,[]);adj.get(e.from).push(e);if(!parents.has(e.to))parents.set(e.to,[]);parents.get(e.to).push(e.from)}
+function dist(start){
+ let q=start.slice(),d=new Map(q.map(a=>[a,0]));
+ for(let i=0;i<q.length;i++){let a=q[i];if(d.get(a)>=g.depth)continue;
+ for(let e of adj.get(a)||[]){if(!d.has(e.to)){q.push(e.to);d.set(e.to,d.get(a)+1)}}}
+ return d
+}
+const globalD=dist(g.roots),newkeys=new Set((g.changes?.new_links||[]).map(x=>JSON.stringify(x)));
+let active=g.roots[0],levels,pg=0,list=[],pageSize=12;
+$('stamp').textContent='Snapshot · '+g.asof;
+$('stats').innerHTML=stat('Starting studies',g.roots.length)+stat('Later records',globalD.size-g.roots.length)+stat('Source notes',E.filter(x=>x.review).length);
+$('coverage').textContent='This snapshot follows up to '+g.depth+' citation steps. It includes '+Object.keys(g.checks).length+' Europe PMC citation searches and '+Object.keys(g.notices).length+' Crossref notice lookups. Check each source note against the current version. No automatic monitoring is running.';
+$('status').innerHTML=(g.changes?'<div class="note">Since '+esc(g.changes.since)+' · '+newkeys.size+' newly observed links and '+g.changes.changed_notices.length+' changes to notice lists. '+(g.changes.different_limits?'Scan settings changed. ':'')+'Index updates may include older papers.</div>':'')+(g.warnings.length?'<details class="note"><summary>Partial coverage · '+g.warnings.length+' warnings</summary>'+g.warnings.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'');
+if(g.xml_attempts)$('kind').add(new Option('Extracted passages','context'));
+if(g.changes)$('kind').add(new Option('New links','new'));
+$('depth').add(new Option('All steps','all'));for(let i=1;i<=g.depth;i++)$('depth').add(new Option(i===1?'Direct only':'Step '+i,i));
+g.roots.forEach((k,i)=>{let bt=document.createElement('button');bt.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+esc(N[k].case?.topic||k);bt.onclick=()=>{choose(k);$('scope').value='case';filter()};$('tabs').append(bt)});
+function trail(e,step){
+ const p=N[e.to],r=e.review;
+ return '<div class="trail"><span class="tag">'+esc(r.use)+'</span><small>Step '+step+' · '+esc(p.pubYear)+'</small>'+(step>1?'<p class="small">Via '+esc(N[e.from].title)+'</p>':'')+'<h3>'+esc(p.title)+'</h3><p>'+esc(r.note)+'</p>'+link(r.source,r.locator)+' &nbsp;·&nbsp; '+link(url(e.to),'Document')+'</div>'
+}
+function choose(k){
+ active=k;levels=dist([k]);let p=N[k],c=p.case||{},s=g.checks[k],notices=g.notices[k],direct=[...levels.values()].filter(x=>x===1).length;
+ [...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',g.roots[i]===k));
+ let links=E.filter(e=>e.review&&levels.has(e.from)&&levels.get(e.from)<g.depth);
+ let first=links.filter(e=>e.from===k),rest=links.filter(e=>e.from!==k);
+ const html=[...first,...rest].map(e=>trail(e,levels.get(e.from)+1)).join('');
+ let state=c.state||(notices?.some(n=>n.type==='retraction')?'Retraction indexed':notices?.length?'Check notice':'Status unverified');
+ $('case').innerHTML='<div class="root"><span class="tag alert">'+esc(state)+'</span><h2>'+esc(c.name||p.title)+'</h2><p>'+esc(c.issue||'Check the journal record and identify the specific claim or evidence of interest before classifying later uses.')+'</p><div class="spread small">'+link(url(k),'Original study')+(c.source?link(c.source,'Evidence'):'')+'</div><dl>'+stat('Direct records',direct)+stat('Indirect',levels.size-1-direct)+'</dl><div class="small">'+(s?.returned!=null?link('https://europepmc.org/search?query='+encodeURIComponent(s.query),s.returned+' indexed direct hits'):'Index unavailable')+' · '+(adj.get(k)||[]).filter(e=>e.via.length===1&&e.review).length+' added by source check</div><details class="row"><summary>Crossref notices and identifiers</summary><p class="small">'+esc(k)+'</p>'+(notices?.length?notices.map(n=>'<p class="small">'+link('https://doi.org/'+n.doi,n.date+' · '+n.type)+'<br>'+esc(n.source)+'</p>').join(''):'<p class="small">'+(notices?'No updates returned. The record may be incomplete.':'Not available.')+'</p>')+'</details></div><div class="links"><div class="label">How later documents used this evidence</div>'+(html||'<p>No reviewed links yet. Use the index to inspect likely reviews and guidelines first. Confirm what was carried forward before recording a conclusion.</p>')+'</div>';
+}
+function filter(){
+ const d=$('scope').value==='case'?levels:globalD,q=$('search').value.trim().toLowerCase(),t=$('kind').value,dep=$('depth').value;
+ list=E.filter(e=>{
+  let step=d.get(e.from)+1;
+  if(!step||step>g.depth||dep!=='all'&&Number(dep)!==step)return false;
+  if(q&&!names.get(e.from).includes(q)&&!names.get(e.to).includes(q))return false;
+  if(t==='new')return newkeys.has(JSON.stringify([e.from,e.to]));
+  if(t==='context')return e.excerpts?.length;
+  if(t==='priority')return /guideline|meta.analysis|systematic review|systematic-review|policy/i.test(N[e.to].title+' '+N[e.to].pubType);
+  return t==='all'||(t==='review'?!!e.review:!e.review)
+ }).sort((a,b)=>Number(!!b.review)-Number(!!a.review)||d.get(a.from)-d.get(b.from)||(+N[b.to].pubYear||0)-(+N[a.to].pubYear||0));
+ pg=0;render()
+}
+function route(e,d){
+ let k=e.from, chain=[k,e.to];
+ while(d.get(k)>0){
+  const pred=(parents.get(k)||[]).find(a=>d.get(a)===d.get(k)-1);
+  if(!pred)break;
+  chain.unshift(pred);k=pred
+ }
+ return '<details><summary>View path</summary><ol style="padding-left:18px">'+chain.map(x=>'<li>'+link(url(x),N[x].title)+'</li>').join('')+'</ol></details>'
+}
+function render(){
+ const d=$('scope').value==='case'?levels:globalD,i=pg*pageSize;
+ $('result').textContent=fmt(list.length)+' links · '+fmt(new Set(list.map(e=>e.to)).size)+' distinct citing records';
+ $('rows').innerHTML=list.slice(i,i+pageSize).map(e=>{let p=N[e.to],r=e.review;
+ return '<tr><td>Step '+(1+d.get(e.from))+'</td><td>'+link(url(e.to),p.title)+'<small>'+esc([p.journalTitle,p.pubYear].filter(Boolean).join(' · '))+'</small></td><td>'+link(url(e.from),N[e.from].title)+'</td><td>'+esc(r?.use||'Unreviewed')+'<small>'+esc(e.via.join(' + '))+'</small>'+route(e,d)+(r?'<details><summary>Source note</summary><p>'+esc(r.note)+'</p>'+link(r.source,r.locator)+'</details>':'')+(e.excerpts?'<details><summary>Citation text</summary>'+e.excerpts.map(s=>'<p>'+esc(s)+'</p>').join('')+'</details>':'')+'</td></tr>'}).join('');
+ $('position').textContent=list.length?(i+1)+'–'+fmt(Math.min(i+pageSize,list.length))+' of '+fmt(list.length):'No matching links';
+ $('prev').disabled=pg===0;$('next').disabled=i+pageSize>=list.length
+}
+for(let id of ['kind','scope','depth','search'])$(id).oninput=filter;
+for(let [id,offset] of [['prev',-1],['next',1]])$(id).onclick=()=>{pg+=offset;render();$('result').scrollIntoView({block:'start'})};
+choose(active);filter();
+</script></body></html>
