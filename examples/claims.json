@@ -1,0 +1,17 @@
+{
+  "original": [
+    {
+      "id": "reading-time",
+      "claim": "12 time measurements reported in Table 3."
+    }
+  ],
+  "pooled": [
+    {
+      "id": "estimate-A",
+      "claim": "Pooled reading-time estimate containing the 12 observations.",
+      "upstream": "original",
+      "source": "https://example.org/pooled",
+      "locator": "Example A, table 2"
+    }
+  ]
+}

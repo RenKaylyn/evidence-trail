@@ -1,0 +1,50 @@
+[
+  {
+    "from": "original",
+    "to": "pooled",
+    "role": "pooled",
+    "note": "The estimate included the 12 observations. No exclusion test was reported.",
+    "source": "https://example.org/pooled",
+    "locator": "Fictional example pooled"
+  },
+  {
+    "from": "original",
+    "to": "correction",
+    "role": "removed",
+    "note": "The update quantified the effect of removal.",
+    "source": "https://example.org/update",
+    "locator": "Fictional example correction"
+  },
+  {
+    "from": "original",
+    "to": "response",
+    "role": "critique",
+    "note": "The letter challenges the data.",
+    "source": "https://example.org/letter",
+    "locator": "Fictional example response"
+  },
+  {
+    "from": "pooled",
+    "to": "report",
+    "role": "repeated",
+    "note": "The report repeats the pooled result. The effect of the disputed values on the recommendation remains unknown.",
+    "source": "https://example.org/report",
+    "locator": "Fictional example report"
+  },
+  {
+    "from": "correction",
+    "to": "report",
+    "role": "background",
+    "note": "This second citation supplies background.",
+    "source": "https://example.org/report",
+    "locator": "Fictional example report"
+  },
+  {
+    "from": "pooled",
+    "to": "missing",
+    "role": "unclear",
+    "note": "The citing passage is missing.",
+    "source": "https://example.org/missing",
+    "locator": "Fictional example missing"
+  }
+]

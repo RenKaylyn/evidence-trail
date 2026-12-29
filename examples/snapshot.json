@@ -1,0 +1,111 @@
+{
+  "asof": "2026-12-28",
+  "depth": 2,
+  "limit": 100,
+  "budget": 8,
+  "roots": [
+    "original"
+  ],
+  "nodes": {
+    "original": {
+      "title": "Fictional study • reading time estimates",
+      "pubYear": "2018",
+      "case": {
+        "state": "Synthetic case",
+        "name": "Reading time",
+        "topic": "Sample A",
+        "issue": "A table of reading times was withdrawn. All example documents are invented.",
+        "source": "https://example.org/original"
+      },
+      "url": "https://example.org/original"
+    },
+    "pooled": {
+      "title": "Example A • pooled reading times",
+      "pubYear": "2019",
+      "url": "https://example.org/pooled"
+    },
+    "correction": {
+      "title": "Example B • updated analysis",
+      "pubYear": "2020",
+      "url": "https://example.org/update"
+    },
+    "response": {
+      "title": "Example C • editorial critique",
+      "pubYear": "2021",
+      "url": "https://example.org/letter"
+    },
+    "report": {
+      "title": "Example D • reading program report",
+      "pubYear": "2022",
+      "url": "https://example.org/report"
+    },
+    "missing": {
+      "title": "Example E • no accessible passage",
+      "pubYear": "2023",
+      "url": "https://example.org/missing"
+    }
+  },
+  "checks": {},
+  "notices": {},
+  "warnings": [],
+  "edges": [
+    {
+      "from": "original",
+      "to": "pooled",
+      "via": [
+        "Synthetic"
+      ],
+      "excerpts": [
+        "We combined the 12 reading times reported in Table 3 with our observations."
+      ]
+    },
+    {
+      "from": "original",
+      "to": "correction",
+      "via": [
+        "Synthetic"
+      ],
+      "excerpts": [
+        "In the update we removed the 12 reading times. The estimated mean changed from 14 to 16 minutes."
+      ]
+    },
+    {
+      "from": "original",
+      "to": "response",
+      "via": [
+        "Synthetic"
+      ],
+      "excerpts": [
+        "We challenge the accuracy of Table 3 and do not use the measurements."
+      ]
+    },
+    {
+      "from": "pooled",
+      "to": "report",
+      "via": [
+        "Synthetic"
+      ],
+      "excerpts": [
+        "Our planning document uses the pooled estimate from Example A."
+      ]
+    },
+    {
+      "from": "correction",
+      "to": "report",
+      "via": [
+        "Synthetic"
+      ],
+      "excerpts": [
+        "Example B describes a correction process."
+      ]
+    },
+    {
+      "from": "pooled",
+      "to": "missing",
+      "via": [
+        "Synthetic"
+      ],
+      "excerpts": []
+    }
+  ]
+}
