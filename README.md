@@ -6,7 +6,7 @@ Evidence Trail follows citations, helps reviewers find the relevant passage and 
 
 **Stage** · Public research prototype. The included examples are fictional. No individual-level risk scores, automatic verdicts, external submission or background monitoring. The model connection has been tested with simulated responses. Its scientific accuracy is unmeasured.
 
-Read the [public-interest case and evaluation plan](docs/PUBLIC-INTEREST.md) and [publication checklist](CONTRIBUTING.md) before working with real records. This repository is publicly visible. An open-source license has not yet been chosen.
+Read the [public-interest case and evaluation plan](docs/PUBLIC-INTEREST.md) and [publication checklist](CONTRIBUTING.md) before working with real records. The project is available under the [Apache License 2.0](LICENSE).
 
 ## Try it offline
 
@@ -88,3 +88,9 @@ This gives 2.6 before and 3.0 after removing A while holding the other relative 
 ## Data handling
 
 Keep `run/` and `private/` local. Snapshots, exports, HTML, prompts and notes can contain source material. The case map may embed excerpts. The separate ledger omits fetched excerpts but still includes publication metadata, links and your own text. Use synthetic examples in issues and pull requests. No findings should be used as clinical advice or as evidence of a person's intent.
+
+## License
+
+Copyright 2026 Evidence Trail contributors.
+
+The original code, documentation and fictional examples in this repository are licensed under the [Apache License, Version 2.0](LICENSE). The SPDX identifier is `Apache-2.0`. Third-party articles, research databases, model weights and private review records remain outside this grant. See [data rights and acknowledgments](CONTRIBUTING.md#data-rights-and-acknowledgments).

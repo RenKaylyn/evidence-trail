@@ -1,6 +1,6 @@
 # Contributing and publication checklist
 
-Evidence Trail is a public research prototype with fictional examples. No open-source license has been selected yet. Please limit public discussion to software issues, synthetic examples and methods. See [GitHub's licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
+Evidence Trail is a public research prototype with fictional examples. The project is licensed under the [Apache License 2.0](LICENSE). Submit only contributions you are authorized to offer under these terms. Please limit public discussion to software issues, synthetic examples and methods. See [GitHub's licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
 
 ## Before publishing changes
 
