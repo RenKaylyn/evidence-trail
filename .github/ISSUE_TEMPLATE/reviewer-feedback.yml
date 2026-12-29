@@ -1,0 +1,56 @@
+name: Five-minute reviewer feedback
+description: Tell us what helped or got in the way in the fictional reading-time exercise.
+title: "[Reviewer feedback] Reading-time exercise"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying [the fictional exercise](https://github.com/RenKaylyn/evidence-trail/blob/main/TRY.md).
+        **Your GitHub username and response will be public.** Only discuss this fictional example.
+        Omit personal information, real papers, allegations and confidential review material.
+        For a private reply, return to the message from the person who invited you.
+  - type: dropdown
+    id: route
+    attributes:
+      label: What did you try?
+      options:
+        - GitHub exercise
+        - Downloadable review
+        - Python project
+        - More than one
+        - I could not get started
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: What would you check first, and why?
+      description: If you got stuck, describe the step that stopped you.
+      placeholder: I would start with…
+    validations:
+      required: true
+  - type: dropdown
+    id: value
+    attributes:
+      label: What did the review notes do for you?
+      options:
+        - Changed my next step
+        - Confirmed my next step
+        - Added no useful information
+        - Made the decision less clear
+        - I did not get to the notes
+  - type: textarea
+    id: change
+    attributes:
+      label: What was missing, confusing, or too certain?
+      description: One word, label, source detail or change that would improve your workflow is enough.
+  - type: dropdown
+    id: role
+    attributes:
+      label: Which perspective did you bring?
+      options:
+        - Librarian or information specialist
+        - Systematic reviewer or researcher
+        - Editor or research integrity specialist
+        - Software or data specialist
+        - Other or prefer not to say

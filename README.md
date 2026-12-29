@@ -4,6 +4,8 @@
 
 Evidence Trail follows citations, helps reviewers find the relevant passage and records what happened to a specific finding. A medical librarian might use it to distinguish an estimate that needs checking from a later paper that simply describes a correction.
 
+**[Try the five-minute review on GitHub](TRY.md)** · Decide which report needs a second look. No installation or sign-in required. [Leave public feedback](https://github.com/RenKaylyn/evidence-trail/issues/new?template=reviewer-feedback.yml) or reply directly to whoever invited you.
+
 **Stage** · Public research prototype. The included examples are fictional. No individual-level risk scores, automatic verdicts, external submission or background monitoring. The model connection has been tested with simulated responses. Its scientific accuracy is unmeasured.
 
 Read the [public-interest case and evaluation plan](docs/PUBLIC-INTEREST.md) and [publication checklist](CONTRIBUTING.md) before working with real records. The project is available under the [Apache License 2.0](LICENSE).

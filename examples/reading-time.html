@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Evidence Trail | Reading-time exercise</title>
+<style>
+:root{--paper:#f8f7f0;--ink:#123931;--muted:#516c65;--hair:#cdd8cf;--jade:#036b5c;--gold:#f7d79c}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+header,main,footer{max-width:1100px;padding:0 30px;margin:auto}
+.top{background:var(--ink);color:white}header,.line,.pagination{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding-block:18px}.name{display:flex;align-items:center;gap:12px;font-size:20px;letter-spacing:-.5px;font-weight:650}
+h1,h2,h3{font:normal 32px/1.12 Georgia,serif;letter-spacing:-.7px;margin:0}h1{font-size:clamp(34px,5vw,56px);letter-spacing:-1.6px}
+p{margin:8px 0}.hint,.badge,small{color:var(--muted);font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.65px;text-transform:uppercase}
+header .hint{color:#c1e5d3}.intro{margin:30px 0 22px}.intro p{color:var(--muted);max-width:880px;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{border:1px solid var(--hair);background:#fffef8;border-radius:12px;padding:22px}.panel:first-child{background:#e3eee6}
+.panel b{font:normal 39px/1.25 Georgia;color:var(--jade)}
+.nums{display:flex;gap:28px;flex-wrap:wrap;margin:11px 0 18px}.nums span{display:block}
+.panel p{font-size:14px}.panel h2{font-size:23px;margin-bottom:12px}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:7px 9px}
+button,select,input{background:white;border:1px solid var(--hair);color:var(--ink);font:inherit;padding:10px;border-radius:6px;max-width:100%}
+button,summary,select{cursor:pointer}button:hover{border-color:var(--jade)}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #c47404;outline-offset:2px}
+.strip button{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 10px;text-align:left;font-size:13px;position:relative;overflow:hidden;background:linear-gradient(90deg,#e4efe8 var(--pct),white var(--pct))}
+.strip button[aria-pressed=true]{background:var(--ink);color:white}
+.line{margin-top:30px}.line h2{font-size:28px}.line button{font-size:13px}
+.filters{display:grid;grid-template-columns:1fr auto auto;gap:9px;margin:15px 0}
+#result,footer,.meta,.note small,.counts{color:var(--muted);font-size:13px}
+#result{margin-bottom:8px}article{border-top:1px solid var(--hair);padding:15px 0;display:grid;grid-template-columns:150px 1fr;gap:12px;overflow-wrap:anywhere}
+.badge{display:inline-block;background:#e6ebe4;color:#36574c;padding:5px 7px;letter-spacing:.35px;font-size:10px;border-radius:4px}
+.pooled,.repeated,.method{background:#cae6d8;color:#104e40}.unclear,.mixed{background:#f8e7c5;color:#74440f}.removed,.corrected,.excluded{background:#e0e7f1;color:#354f69}
+.counts{margin-top:8px}
+a{color:var(--jade);text-underline-offset:3px}h3{font:600 17px/1.34 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;letter-spacing:0}h3 a{color:var(--ink);text-decoration:none}h3 a:hover{text-decoration:underline}
+.meta{margin:4px 0}.note{padding:2px 0 5px}.note p{margin:5px 0}.note a,details{font-size:13px}.note small{font-size:11px}
+details{margin-top:8px}summary{color:var(--jade);font-weight:600}li{margin:6px 0}ol,ul{padding-left:19px}.pagination{justify-content:flex-end;border-top:1px solid var(--hair);padding-top:14px}.pagination span{margin-right:auto}
+footer{margin:30px auto 45px}footer p{max-width:870px}#warn{background:#f8e7c5;padding:8px 12px}#warn:empty{display:none}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:10px}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:span 2}.filters select{min-width:0;font-size:13px}main,footer,header{padding-inline:17px}.panel{padding:16px}.nums{gap:20px}.panel b{font-size:31px}.name{font-size:17px}.intro{margin:20px 0 14px}.intro p{font-size:15px}header .hint{text-align:right;font-size:10px}.line h2{font-size:25px}.strip button{padding:7px;font-size:12px}.line{margin-top:20px}article{grid-template-columns:1fr;gap:7px}.counts{display:inline;margin-left:9px}.note{font-size:14px}}
+@media print{.filters,button,.pagination{display:none}article{break-inside:avoid}}
+.excerpt{background:#eaf1e9;padding:10px 12px;border-left:3px solid #2b705a;font:15px/1.5 Georgia,serif}footer{font-size:15px}.answers{background:white;border-radius:9px;padding:12px 15px;border:1px solid var(--hair)}.answers summary{font-weight:600;font-size:15px}footer a{font-weight:600}h3{overflow-wrap:anywhere}#access{font-size:15px}footer .fine{font-size:13px}</style></head><body>
+<div class="top"><header><div class="name"><svg width="27" height="29" viewBox="0 0 30 32" aria-hidden="true"><path d="M6 5v12q0 9 8 9h9M6 5v2q0 8 8 8h9" fill="none" stroke="#a2e4c4" stroke-width="2"/><g fill="#f3cb79"><circle cx="6" cy="5" r="4"/><circle cx="24" cy="15" r="4"/><circle cx="24" cy="26" r="4"/></g></svg>Evidence Trail</div><div id="date" class="hint">Fictional exercise</div></header></div>
+<main><section class="intro"><h1>Which report would you reopen?</h1><p>A study withdrew 12 reading times from Table 3. Your school needs to update its reading plan. Compare reports D and E. Which one would you check first?</p></section>
+<noscript>Enable JavaScript in a browser to explore the filters or use the <a href="https://github.com/RenKaylyn/evidence-trail/blob/main/TRY.md">GitHub text exercise</a>.</noscript>
+<div id="warn"></div>
+<section class="grid"><div class="panel"><div class="hint">Fictional case</div><div id="summary" class="nums"></div><p id="access"></p><p><strong>Review status</strong> · All records are fictional. The labels come from supplied review notes. No AI runs in this file.</p></div>
+<div class="panel"><h2>Direct citations by use</h2><div id="legend" class="strip"></div><p class="meta">Choose a category to filter the index. Counts describe records in this sample only.</p></div></section>
+<section><div class="line"><h2>Evidence index</h2><button id="reset">Show all</button></div>
+<div class="filters"><input id="q" type="search" aria-label="Search titles or identifiers" placeholder="Search titles and notes"><select id="scope" aria-label="Citation step"><option value="1">Direct citations</option><option value="2" selected>Indirect citations</option><option value="0">All records</option></select><select id="role" aria-label="Use of source"><option value="">All uses</option></select></div>
+<div id="result" role="status"></div><div id="list"></div>
+<div class="pagination"><span id="pos" class="meta"></span><button id="prev">Previous</button><button id="next">Next</button></div></section></main>
+<footer><details class="answers"><summary>Compare your decision with the example</summary>
+<p><strong>Reopen D first.</strong> D uses A’s pooled estimate. It mentions the correction process in B, which does not establish whether D used the updated figure. Check its calculation before judging the recommendation.</p>
+<p><strong>Keep E unresolved.</strong> You need the missing passage to tell why E cited A.</p></details>
+<h2 style="margin-top:23px;font-size:25px">Where did you hesitate?</h2>
+<p>Reply to the person who invited you, or <a href="https://github.com/RenKaylyn/evidence-trail/issues/new?template=reviewer-feedback.yml" target="_blank" rel="noopener noreferrer">leave public feedback on GitHub</a>. Mention one detail that would make this easier to use.</p>
+<p class="fine">The form opens online and requires GitHub sign-in. Your username and issue will be public. Use only this fictional exercise. Leave out real records and personal details. This file sends no responses automatically.</p>
+<p class="fine"><a href="https://github.com/RenKaylyn/evidence-trail/blob/main/TRY.md">Exercise on GitHub</a> · Evidence Trail contributors · <a href="https://github.com/RenKaylyn/evidence-trail/blob/main/LICENSE">Apache 2.0</a> · Demo adapted from the review index with fictional excerpts and reset behavior for teaching.</p>
+</footer>
+<script id="records" type="application/json">{"snapshot":{"asof":"2026-12-28","depth":2,"limit":100,"budget":8,"roots":["original"],"checks":{},"notices":{},"warnings":[],"edges":[{"from":"original","to":"pooled","via":["Synthetic"]},{"from":"original","to":"correction","via":["Synthetic"]},{"from":"original","to":"response","via":["Synthetic"]},{"from":"pooled","to":"report","via":["Synthetic"]},{"from":"correction","to":"report","via":["Synthetic"]},{"from":"pooled","to":"missing","via":["Synthetic"]}]},"roots":["original"],"asof":"2026-12-28","nodes":{"original":{"title":"Fictional study • reading time estimates","pubYear":"2018","url":"","state":"Synthetic case","status_link":""},"pooled":{"title":"Example A • pooled reading times","pubYear":"2019","url":""},"correction":{"title":"Example B • updated analysis","pubYear":"2020","url":""},"response":{"title":"Example C • editorial critique","pubYear":"2021","url":""},"report":{"title":"Example D • reading program report","pubYear":"2022","url":""},"missing":{"title":"Example E • no accessible passage","pubYear":"2023","url":""}},"rows":[{"key":"pooled","step":1,"cited":["original"],"second_links":2,"exclusive_second":1,"open_access":"unknown","pmcid":"","title":"Example A • pooled reading times","notes":[{"parent":"original","role":"pooled","note":"The estimate included the 12 observations. No exclusion test was reported.","locator":"Fictional example pooled","source":""}],"role":"pooled"},{"key":"correction","step":1,"cited":["original"],"second_links":1,"exclusive_second":0,"open_access":"unknown","pmcid":"","title":"Example B • updated analysis","notes":[{"parent":"original","role":"removed","note":"The update quantified the effect of removal.","locator":"Fictional example correction","source":""}],"role":"removed"},{"key":"response","step":1,"cited":["original"],"second_links":0,"exclusive_second":0,"open_access":"unknown","pmcid":"","title":"Example C • editorial critique","notes":[{"parent":"original","role":"critique","note":"The letter challenges the data.","locator":"Fictional example response","source":""}],"role":"critique"},{"key":"missing","step":2,"cited":["pooled"],"second_links":null,"exclusive_second":null,"open_access":"unknown","pmcid":"","title":"Example E • no accessible passage","notes":[{"parent":"pooled","role":"unclear","note":"The citing passage is missing.","locator":"Fictional example missing","source":""}],"role":"unclear"},{"key":"report","step":2,"cited":["correction","pooled"],"second_links":null,"exclusive_second":null,"open_access":"unknown","pmcid":"","title":"Example D • reading program report","notes":[{"parent":"correction","role":"background","note":"This second citation supplies background.","locator":"Fictional example report","source":""},{"parent":"pooled","role":"repeated","note":"The report repeats the pooled result. The effect of the disputed values on the recommendation remains unknown.","locator":"Fictional example report","source":""}],"role":"mixed"}],"links":6,"labels":{"pooled":"Data pooled","repeated":"Finding repeated","method":"Method cited","removed":"Data removed","excluded":"Data excluded","corrected":"Corrected version","background":"Background","critique":"Critique or notice","unclear":"Unresolved","pending":"Unassessed","mixed":"Multiple uses"},"warnings":[]}</script>
+<script>
+const $=s=>document.getElementById(s), g=JSON.parse($('records').textContent), N=g.nodes, R=g.rows, D=R.filter(p=>p.step===1);
+const samples={"original|pooled": "“We combined the 12 reading times reported in Table 3 with our observations.”", "original|correction": "“In the update we removed the 12 reading times. The estimated mean changed from 14 to 16 minutes.”", "original|response": "“We challenge the accuracy of Table 3 and do not use the measurements.”", "pooled|report": "“Our planning document uses the pooled estimate from Example A.”", "correction|report": "“Example B describes a correction process.”", "pooled|missing": "Citing passage unavailable."};
+const num=n=>n.toLocaleString('en-US');
+const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const href=(u,t)=>esc(t);
+const link=k=>esc(N[k].title||k);
+$('date').textContent='Fictional exercise · 5 min';
+$('warn').textContent=g.warnings.length?'Incomplete scan · '+g.warnings.join(' '):'';
+const metric=(n,label)=>'<div><b>'+num(n)+'</b><span class="hint">'+label+'</span></div>';
+$('summary').innerHTML=metric(g.roots.length,'Starting')+metric(D.length,'Direct')+metric(R.length-D.length,'Indirect');
+$('access').textContent='Start with D and E below. Expand the cited sources and check the wording. Select Direct citations to inspect the earlier analysis and update.';
+let page=0,items=[],max=10;const btns={},roles=new Set(R.map(x=>x.role));
+for(const [role,title] of Object.entries(g.labels)){
+ if(roles.has(role))$('role').add(new Option(title,role));
+ let size=D.filter(x=>x.role===role).length;
+ if(!size)continue;
+ const b=document.createElement('button');b.innerHTML=esc(title)+'<strong>'+size+'</strong>';b.style.setProperty('--pct',(100*size/D.length)+'%');
+ b.onclick=()=>{$('q').value='';$('scope').value='1';$('role').value=$('role').value===role?'':role;update()};
+ $('legend').appendChild(b);btns[role]=b
+}
+function update(){
+ let scope=Number($('scope').value),type=$('role').value,q=$('q').value.toLowerCase().trim();
+ for(let r in btns)btns[r].setAttribute('aria-pressed',scope===1&&r===type);
+ items=R.filter(x=>(!scope||(scope===1?x.step===1:x.step>1))&&(!type||x.role===type)&&(!q||[x.title,x.key,x.pmcid,N[x.key].journalTitle,...x.cited,...x.notes.map(n=>n.note+' '+samples[n.parent+'|'+x.key])].join(' ').toLowerCase().includes(q)));
+ page=0;display()
+}
+function display(){
+ let start=page*max;
+ $('result').textContent=num(items.length)+' matching records · Clear the filters to explore all sources.';
+ $('list').innerHTML=items.slice(start,start+max).map(t=>{
+ const p=N[t.key],detail=t.notes.map(n=>'<div class="note">'+(t.step>1||t.notes.length>1?'<small>About the citation to '+link(n.parent)+'</small>':'')+'<p>'+esc(n.note)+'</p>'+'<div class="excerpt">'+esc(samples[n.parent+'|'+t.key])+'</div>'+'</div>').join('');
+ return '<article><div><span class="badge '+esc(t.role)+'">'+esc(g.labels[t.role])+'</span><div class="counts">'+(t.step===1?num(t.second_links)+' later links':'Step '+t.step)+'</div></div><div><h3>'+link(t.key)+'</h3><div class="meta">'+esc([p.journalTitle,p.pubYear,t.key].filter(Boolean).join(' · '))+'</div>'+detail+'<details><summary>View cited sources ('+t.cited.length+')</summary><ul>'+t.cited.map(k=>'<li>'+link(k)+'</li>').join('')+'</ul>'+(t.step===1?'<p>'+num(t.exclusive_second)+' indirect records in this snapshot link back through this source alone. This count measures how many citations to check.</p>':'')+'</details></div></article>'}).join('');
+ $('pos').textContent=items.length?num(start+1)+'–'+num(Math.min(start+max,items.length))+' of '+num(items.length):'No matching records';
+ $('prev').disabled=!page;$('next').disabled=start+max>=items.length
+}
+for(let id of ['q','role'])$(id).oninput=update;
+$('scope').oninput=()=>{$('role').value='';$('q').value='';update()};
+$('reset').onclick=()=>{$('scope').value='0';$('q').value='';$('role').value='';update()};
+for(let [id,dir] of [['prev',-1],['next',1]])$(id).onclick=()=>{page+=dir;display();$('result').scrollIntoView()};
+update();
+</script></body></html>
